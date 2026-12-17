@@ -3,7 +3,18 @@
 
 NoteShare is a student platform for sharing PDF course notes. Users can register for courses, upload notes, browse and download PDFs, and receive notifications about new notes in their courses.
 
-This document describes the features implemented as of November 25, 2026.
+## My contribution
+
+I’m Samuel Kinyua. On this team project I implemented the login page, Browse search and filters, dictionary lookup and bookmarks. This fork preserves the team’s work. The original project README records the division of responsibilities.
+
+- [Login](Frontend/src/Pages/LoginPage/LoginPage.jsx) submits credentials to the team’s authentication endpoint.
+- [Browse](Frontend/src/Pages/BrowsePage/BrowsePage.jsx) filters notes by title, course code or description, ignoring case.
+- [Read Note](Frontend/src/Pages/ReadNotePage/ReadNotePage.jsx) handles dictionary lookups and bookmark changes. The [dictionary controller](Backend/Controllers/checkDictionary.js) requests English definitions from dictionaryapi.dev.
+- [Bookmarks](Frontend/src/Pages/BookmarksPage/BookmarksPage.jsx) loads saved notes for the signed-in user.
+
+## Quick manual check
+
+Use a disposable local account and sample PDFs. Sign in, search by course code, open a note, look up a word and save the note. Reload Bookmarks and check that it appears. Remove it and verify that it disappears. These are suggested checks, not a claim that the full stack has been tested here.
 
 ## Main navigation
 
@@ -11,7 +22,7 @@ The header contains Home, Browse, Upload, Request, Log out, and a hamburger drop
 
 | Menu item | Route | Current functionality |
 | --- | --- | --- |
-| Home | `/home` | Introduction, books illustration, and a course search bar. The search sends the query to Browse, but filtering is not implemented yet. |
+| Home | `/home` | Introduction, books illustration, and a course search bar. The search sends the query to Browse. |
 | Browse | `/browse` | Fetches all notes and displays clickable note cards, newest first. |
 | Upload | `/upload` | Uploads a PDF with a course, title, and description. |
 | Request | `/request` | Placeholder page with a login check. Note requests are not implemented yet. |
@@ -25,7 +36,7 @@ Clicking the hamburger button toggles the dropdown using React state and conditi
 | --- | --- | --- |
 | My Courses | `/my-courses` | Shows registered courses and available courses, with Add and Remove buttons. |
 | My Uploads | Not implemented | Disabled menu option. |
-| Saved Notes | Not implemented | Disabled menu option. |
+| Bookmarks | `/bookmarks` | Opens saved notes. |
 | Notifications | `/notifications` | Shows notifications for the logged-in user as clickable note cards. |
 
 ## Authentication
@@ -114,9 +125,7 @@ Content endpoints use the `/api/Content` prefix and require login:
 
 ## Features still to implement
 
-- Search filtering on Browse.
 - My Uploads page and upload management.
-- Saved Notes functionality.
 - Creating and viewing note requests.
 - Drag-and-drop uploads.
 - Notification read/unread tracking and live updates.
